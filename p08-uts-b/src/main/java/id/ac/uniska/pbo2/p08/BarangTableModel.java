@@ -10,7 +10,7 @@ import javax.swing.table.AbstractTableModel;
 
 /**
  *
- * @author MSI SERIES
+ * @author Arsyad 2410010620
  */
 public class BarangTableModel extends AbstractTableModel {
 

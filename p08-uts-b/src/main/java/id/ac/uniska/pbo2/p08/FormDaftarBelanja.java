@@ -8,7 +8,7 @@ import com.formdev.flatlaf.FlatLightLaf;
 
 /**
  *
- * @author MSI SERIES
+ * @author Arsyad 2410010620
  */
 public class FormDaftarBelanja extends javax.swing.JFrame {
     

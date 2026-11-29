@@ -6,7 +6,7 @@ package id.ac.uniska.pbo2.p08;
 
 /**
  *
- * @author MSI SERIES
+ * @author Muhammad Arsyad 2410010620
  */
 public class Barang {
     

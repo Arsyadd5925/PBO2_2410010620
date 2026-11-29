@@ -6,7 +6,7 @@ package id.ac.uniska.pbo2.p08;
 
 /**
  *
- * @author MSI SERIES
+ * @author Arsyad 2410010620
  */
 public class P08UtsB {
 
