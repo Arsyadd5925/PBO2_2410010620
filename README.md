@@ -220,3 +220,40 @@ Maven
 
 FlatLaf
 
+# Praktikum 11: Akses Database dengan JDBC
+
+- **Nama:** Muhammad Arsyad
+- **NPM:** 2410010620
+- **Mata Kuliah:** Pemrograman Berbasis Objek 2 (TIF1508)
+
+---
+
+## 1. Keluaran `CrudAnggotaKonsol`
+
+<img width="1920" height="1080" alt="Screenshot (301)" src="https://github.com/user-attachments/assets/685f9a27-6386-4fa9-bed2-ece1721033e6" />
+<img width="1920" height="1080" alt="Screenshot (302)" src="https://github.com/user-attachments/assets/d58bf1bf-74f4-4666-8a6a-4d33940fa2fc" />
+
+
+### Penjelasan Penolakan Penghapusan Anggota `2410010001`
+MySQL menolak penghapusan data anggota dengan NPM `2410010001` (Siti Rahmah, `id = 1`) karena data tersebut masih direferensikan oleh tabel transaksi `peminjaman` (`anggota_id = 1`). Penolakan ini terjadi karena adanya constraint **`FOREIGN KEY` (`fk_peminjaman_anggota`)** yang menjaga integritas referensial agar tidak ada catatan peminjaman yang kehilangan data anggota induknya.
+
+---
+
+## 2. Jawaban Eksperimen Praktikum 6
+
+1. **Menghentikan (Stop) layanan di Laragon lalu menjalankan `UjiKoneksi`:**
+   Muncul pesan `Koneksi gagal: Communications link failure` karena server MySQL pada `localhost:3306` sedang tidak aktif sehingga driver JDBC tidak dapat membuat sambungan.
+2. **Mengganti nama `config.properties` menjadi `config.txt` lalu menjalankan `UjiKoneksi`:**
+   Terjadi exception **`java.lang.IllegalStateException`** dengan pesan *"File config.properties tidak ditemukan. Salin config.example.properties menjadi config.properties."* yang dilempar dari method **`bacaKonfigurasi()`** pada kelas `KoneksiDatabase`.
+3. **Mengubah kode `PBO-101` menjadi `PBO-001` di `CrudBukuKonsol`:**
+   Proses `INSERT` ditolak oleh MySQL dengan `SQLIntegrityConstraintViolationException` karena melanggar constraint **`UNIQUE`** pada kolom `kode` (kode `PBO-001` sudah terdaftar di dalam tabel `buku`).
+4. **Menghapus baris `ps.setString(1, "%" + kata + "%")` pada method `cariJudul`:**
+   Terjadi **`java.sql.SQLException: No value specified for parameter 1`** karena placeholder tanda tanya (`?`) di dalam query `PreparedStatement` belum diisi nilainya sebelum method `executeQuery()` dijalankan.
+
+---
+
+## 3. Deklarasi Penggunaan AI
+
+- **Alat yang digunakan:** Google Gemini
+- **Keperluan:** Membantu panduan langkah demi langkah konfigurasi proyek Maven dan MySQL Connector/J, verifikasi kueri SQL pada `CrudAnggotaKonsol`, serta peninjauan analisis pesan error pada eksperimen JDBC.
+
