@@ -257,3 +257,79 @@ MySQL menolak penghapusan data anggota dengan NPM `2410010001` (Siti Rahmah, `id
 - **Alat yang digunakan:** Google Gemini
 - **Keperluan:** Membantu panduan langkah demi langkah konfigurasi proyek Maven dan MySQL Connector/J, verifikasi kueri SQL pada `CrudAnggotaKonsol`, serta peninjauan analisis pesan error pada eksperimen JDBC.
 
+# P12 - Jawaban Eksperimen Praktikum 6
+
+## 1. Jawaban Eksperimen Praktikum 6
+
+### Eksperimen 1 - Menguji Penyimpanan Data ke Database
+
+Ketika data buku baru ditambahkan melalui aplikasi, data tersebut akan disimpan ke database MySQL menggunakan `BukuDaoJdbc`.
+
+Setelah aplikasi ditutup dan dijalankan kembali, data buku yang sebelumnya ditambahkan tetap tersedia karena penyimpanannya dilakukan di database, bukan hanya di memori.
+
+**Kesimpulan:** Data buku dapat tersimpan secara permanen dan tidak hilang ketika aplikasi ditutup.
+
+### Eksperimen 2 - Menguji Penghapusan Buku yang Memiliki Riwayat Peminjaman
+
+Ketika mencoba menghapus buku yang masih memiliki riwayat peminjaman, database dapat menolak proses penghapusan karena adanya hubungan foreign key.
+
+Kesalahan tersebut ditangani menggunakan `SQLIntegrityConstraintViolationException`, kemudian diteruskan sebagai `DataAksesException` agar aplikasi dapat menampilkan pesan kesalahan tanpa berhenti secara tiba-tiba.
+
+**Kesimpulan:** Relasi antar tabel tetap terjaga dan kesalahan penghapusan dapat ditangani oleh aplikasi.
+
+### Eksperimen 3 - Menguji Penanganan Database yang Tidak Aktif
+
+Ketika MySQL dihentikan melalui Laragon, kemudian pengguna melakukan pencarian buku, aplikasi tidak dapat mengambil data dari database.
+
+Kesalahan koneksi ditangani menggunakan `DataAksesException` dan mekanisme `jalankan()` pada `BukuController`. Dengan demikian, aplikasi dapat menampilkan pesan kesalahan tanpa mengalami crash.
+
+Setelah MySQL dijalankan kembali, aplikasi dapat digunakan untuk mengakses database seperti semula.
+
+**Kesimpulan:** Aplikasi memiliki penanganan kesalahan ketika database tidak dapat diakses.
+
+### Eksperimen 4 - Menguji Perubahan Data Langsung dari Database
+
+Perubahan data buku dapat dilakukan langsung melalui HeidiSQL menggunakan perintah SQL.
+
+Contoh perintah:
+
+```sql
+UPDATE buku
+SET judul = 'Pro Git Edisi 2'
+WHERE kode = 'GIT-001';
+```
+
+Setelah perubahan dilakukan, pengguna dapat menekan tombol Cari pada aplikasi. Data terbaru dari database akan ditampilkan.
+
+**Kesimpulan:** Aplikasi mengambil data terbaru dari database, sehingga perubahan yang dilakukan di luar aplikasi juga dapat terlihat.
+
+### Eksperimen 5 - Membandingkan DAO JDBC dan DAO Memori
+
+Pada eksperimen ini, implementasi DAO pada `AplikasiBuku.java` dapat diganti dari `BukuDaoJdbc` menjadi `BukuDaoMemori.denganContoh()`.
+
+Ketika menggunakan `BukuDaoMemori`, aplikasi dapat dijalankan tanpa koneksi MySQL karena data disimpan sementara di dalam memori.
+
+Namun, data yang ditambahkan tidak akan bertahan setelah aplikasi ditutup.
+
+Setelah eksperimen selesai, implementasi DAO dikembalikan menjadi `BukuDaoJdbc`.
+
+**Kesimpulan:** Penggunaan interface DAO memungkinkan implementasi penyimpanan data diganti tanpa harus mengubah bagian controller dan tampilan aplikasi.
+
+## 2. Deklarasi Penggunaan AI
+
+Dalam pengerjaan Praktikum 12 ini, saya menggunakan bantuan AI sebagai pendukung proses pembelajaran dan pengerjaan program.
+
+**Alat AI yang digunakan:**
+- ChatGPT (OpenAI).
+
+**Keperluan penggunaan AI:**
+- Membantu memahami materi integrasi GUI dengan database MySQL.
+- Membantu memahami penerapan pola DAO dan JDBC.
+- Membantu memberikan panduan pembuatan dan perbaikan kode Java.
+- Membantu memahami kesalahan yang muncul selama proses pengerjaan.
+- Membantu menyusun jawaban eksperimen Praktikum 6 dan dokumentasi README.
+
+Seluruh kode dan hasil pengerjaan tetap diperiksa dan disesuaikan dengan proyek praktikum yang dikerjakan.
+
+---
+
