@@ -1,0 +1,12 @@
+# File hasil build Maven
+target/
+
+# File konfigurasi database pribadi
+config.properties
+
+# File konfigurasi pribadi NetBeans
+nbproject/private/
+
+# File sistem Windows
+.DS_Store
+Thumbs.db
