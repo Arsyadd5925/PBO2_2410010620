@@ -333,3 +333,25 @@ Seluruh kode dan hasil pengerjaan tetap diperiksa dan disesuaikan dengan proyek 
 
 ---
 
+# P13: Exception Handling dan Unit Test
+
+## 1. Hasil Pengujian (33 Test Lulus)
+<img width="1920" height="1080" alt="Screenshot (344)" src="https://github.com/user-attachments/assets/46695aa9-dddc-4da2-a3c8-42a90d121d8e" />
+
+
+## 2. Catatan Hasil Eksperimen Praktikum 6
+1. **Mengubah `DENDA_PER_HARI` menjadi `2000`:**
+   - Test yang gagal: *(tulis nama test yang gagal di NetBeans)*
+   - Pesan / penyebab: *(misal: `expected: <3000> but was: <6000>` karena tarif denda berubah)*
+2. **Menghapus `Math.max(0, ...)` pada `hitungDenda`:**
+   - Test yang gagal: *(tulis nama test yang gagal di NetBeans)*
+   - Pesan / penyebab: *(misal: `expected: <0> but was: <-2000>` karena pengembalian lebih awal menghasilkan denda negatif)*
+3. **Menjadikan pemeriksaan `sudahKembali()` sebagai komentar pada `kembalikan`:**
+   - Test yang gagal: *(tulis nama test yang gagal di NetBeans)*
+   - Pesan / penyebab: *(misal: `Expected AturanPeminjamanException to be thrown, but nothing was thrown` sehingga buku bisa dikembalikan dua kali)*
+4. **Menghapus anotasi `@BeforeEach` pada `PeminjamanServiceTest`:**
+   - Test yang gagal: *(tulis nama test yang gagal di NetBeans)*
+   - Pesan / penyebab: *(misal: `NullPointerException` karena objek `service`, `bukuDao`, dan `peminjamanDao` belum diinisialisasi)*
+
+## 3. Deklarasi Penggunaan AI
+Menggunakan **Gemini** untuk membantu menyesuaikan struktur package dan `pom.xml`, menyusun method `perpanjang` pada `PeminjamanService.java`
