@@ -355,3 +355,26 @@ Seluruh kode dan hasil pengerjaan tetap diperiksa dan disesuaikan dengan proyek 
 
 ## 3. Deklarasi Penggunaan AI
 Menggunakan **Gemini** untuk membantu menyesuaikan struktur package dan `pom.xml`, menyusun method `perpanjang` pada `PeminjamanService.java`
+
+# P14 — Transaksi Peminjaman & Laporan (`p14-transaksi-laporan`)
+
+## Ringkasan Tugas 1 & Tugas 2
+- **Tugas 1 (Transaksi Peminjaman & Pengembalian):** Integrasi `PeminjamanService`, `PeminjamanDaoJdbc`, `PeminjamanController`, dan `PanelPeminjaman` di dalam `AplikasiSiPerpus` (termasuk validasi tanggal, jatuh tempo, dan perhitungan denda).
+- **Tugas 2 (Laporan & Rekap):** Implementasi `LaporanDaoJdbc`, `LaporanController`, `PanelLaporan`, `BarisLaporanTableModel`, dan `RekapBukuTableModel` dengan filter periode dan status.
+
+## Jawaban Eksperimen Praktikum 6 dan Tugas 2
+- **Eksperimen Praktikum 6:**
+  - *(Isi hasil pengamatan/jawaban eksperimen Praktikum 6 sesuai lembar kerja modul, misalnya perilaku validasi, penanganan eksepsi, atau alur transaksi.)*
+- **Tugas 2:**
+  - *(Isi jawaban/analisis Tugas 2, misalnya perbedaan tampilan Rincian Peminjaman vs Rekap per Buku serta pengaruh filter status/rentang tanggal.)*
+
+## Hasil Pengujian (Test Results — 39 Test Lulus)
+- Jalankan pengujian Maven di folder proyek: `mvn test`
+- Letakkan tangkapan layar hasil pengujian di folder `docs/` (misalnya `docs/test-results-39.png`) lalu tautkan:
+
+<img width="1920" height="1080" alt="Screenshot (374)" src="https://github.com/user-attachments/assets/b1201654-feb6-4f21-8a7e-97a8074c2e85" />
+
+
+## Deklarasi Penggunaan AI
+- **Alat yang digunakan:** Gemini (asisten AI).
+- **Keperluan:** Membantu menyelaraskan signature method/konstruktor antar kelas (`PanelPeminjaman`, `BarisLaporanTableModel`, `PeminjamanController`, dan `AplikasiSiPerpus`), mendiagnosis error kompilasi/koneksi JDBC (`Communications link failure`), serta menyusun alur Git (`git add`, `git commit`, `git pull --rebase`, `git push`) dan draf dokumentasi `README.md`. Seluruh kode, konfigurasi database lokal (`config.properties` yang diabaikan lewat `.gitignore`), dan pengujian tetap diverifikasi secara manual.
